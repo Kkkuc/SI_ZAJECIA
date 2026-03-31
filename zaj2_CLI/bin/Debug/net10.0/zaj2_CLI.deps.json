@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "zaj2_CLI/1.0.0": {
+        "runtime": {
+          "zaj2_CLI.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "zaj2_CLI/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

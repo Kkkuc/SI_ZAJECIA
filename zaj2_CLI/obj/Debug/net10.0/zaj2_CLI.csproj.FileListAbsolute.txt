@@ -1,0 +1,14 @@
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\bin\Debug\net10.0\zaj2_CLI.exe
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\bin\Debug\net10.0\zaj2_CLI.deps.json
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\bin\Debug\net10.0\zaj2_CLI.runtimeconfig.json
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\bin\Debug\net10.0\zaj2_CLI.dll
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\bin\Debug\net10.0\zaj2_CLI.pdb
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.GeneratedMSBuildEditorConfig.editorconfig
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.AssemblyInfoInputs.cache
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.AssemblyInfo.cs
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.csproj.CoreCompileInputs.cache
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.dll
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\refint\zaj2_CLI.dll
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.pdb
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\zaj2_CLI.genruntimeconfig.cache
+D:\studia\semestr IV\SI\zaj2\zaj2_CLI\obj\Debug\net10.0\ref\zaj2_CLI.dll
