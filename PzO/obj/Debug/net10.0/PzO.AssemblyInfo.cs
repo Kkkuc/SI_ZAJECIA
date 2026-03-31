@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PzO")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04654a65bed650cbad7ba21fb318e86240c8dd26")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5447fb69cd7b5404c5578d3f5401f9fbf16dcab9")]
 [assembly: System.Reflection.AssemblyProductAttribute("PzO")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PzO")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

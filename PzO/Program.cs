@@ -57,16 +57,26 @@ internal static class Program
             [(int)Seat.HeadRight, (int)Seat.R3]
         ];
 
-        var adjConditions = new BoolVar[adjacentPairs.Length];
+        var adjConditions = new List<ILiteral>();
 
         for (var i = 0; i < adjacentPairs.Length; i++)
         {
-            var b = model.NewBoolVar($"adj_{i}");
+            var a = adjacentPairs[i][0];
+            var b = adjacentPairs[i][1];
 
-            model.Add(seats[adjacentPairs[i][0]] == (int)Person.Dominika).OnlyEnforceIf(b);
-            model.Add(seats[adjacentPairs[i][1]] == (int)Person.Przemek).OnlyEnforceIf(b);
+            var d_p = model.NewBoolVar($"D_P_{i}");
+            var p_d = model.NewBoolVar($"P_D_{i}");
 
-            adjConditions[i] = b;
+            // Dominika - Przemek
+            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(d_p);
+            model.Add(seats[b] == (int)Person.Przemek).OnlyEnforceIf(d_p);
+
+            // Przemek - Dominika
+            model.Add(seats[a] == (int)Person.Przemek).OnlyEnforceIf(p_d);
+            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(p_d);
+
+            adjConditions.Add(d_p);
+            adjConditions.Add(p_d);
         }
 
         model.AddBoolOr(adjConditions);
@@ -81,16 +91,24 @@ internal static class Program
             [(int)Seat.L3, (int)Seat.R3]
         ];
 
-        var oppConditions = new BoolVar[oppositePairs.Length];
+        var oppConditions = new List<ILiteral>();
 
         for (var i = 0; i < oppositePairs.Length; i++)
         {
-            var b = model.NewBoolVar($"opp_{i}");
+            var a = oppositePairs[i][0];
+            var b = oppositePairs[i][1];
 
-            model.Add(seats[oppositePairs[i][0]] == (int)Person.Dominika).OnlyEnforceIf(b);
-            model.Add(seats[oppositePairs[i][1]] == (int)Person.Iza).OnlyEnforceIf(b);
+            var d_i = model.NewBoolVar($"D_I_{i}");
+            var i_d = model.NewBoolVar($"I_D_{i}");
 
-            oppConditions[i] = b;
+            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(d_i);
+            model.Add(seats[b] == (int)Person.Iza).OnlyEnforceIf(d_i);
+
+            model.Add(seats[a] == (int)Person.Iza).OnlyEnforceIf(i_d);
+            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(i_d);
+
+            oppConditions.Add(d_i);
+            oppConditions.Add(i_d);
         }
 
         model.AddBoolOr(oppConditions);
@@ -104,16 +122,24 @@ internal static class Program
             [(int)Seat.L3, (int)Seat.R1]
         ];
 
-        var diagConditions = new BoolVar[diagonalPairs.Length];
+        var diagConditions = new List<ILiteral>();
 
         for (var i = 0; i < diagonalPairs.Length; i++)
         {
-            var b = model.NewBoolVar($"diag_{i}");
+            var a = diagonalPairs[i][0];
+            var b = diagonalPairs[i][1];
 
-            model.Add(seats[diagonalPairs[i][0]] == (int)Person.Natalia).OnlyEnforceIf(b);
-            model.Add(seats[diagonalPairs[i][1]] == (int)Person.Kamil).OnlyEnforceIf(b);
+            var n_k = model.NewBoolVar($"N_K_{i}");
+            var k_n = model.NewBoolVar($"K_N_{i}");
 
-            diagConditions[i] = b;
+            model.Add(seats[a] == (int)Person.Natalia).OnlyEnforceIf(n_k);
+            model.Add(seats[b] == (int)Person.Kamil).OnlyEnforceIf(n_k);
+
+            model.Add(seats[a] == (int)Person.Kamil).OnlyEnforceIf(k_n);
+            model.Add(seats[b] == (int)Person.Natalia).OnlyEnforceIf(k_n);
+
+            diagConditions.Add(n_k);
+            diagConditions.Add(k_n);
         }
 
         model.AddBoolOr(diagConditions);
