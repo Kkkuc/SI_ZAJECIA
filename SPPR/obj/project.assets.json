@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\studia\\semestr IV\\SI\\zaj2\\zaj2_CLI\\zaj2_CLI.csproj",
-      "projectName": "zaj2_CLI",
-      "projectPath": "D:\\studia\\semestr IV\\SI\\zaj2\\zaj2_CLI\\zaj2_CLI.csproj",
+      "projectUniqueName": "D:\\studia\\semestr IV\\SI\\zaj2\\SPPR\\SPPR.csproj",
+      "projectName": "SPPR",
+      "projectPath": "D:\\studia\\semestr IV\\SI\\zaj2\\SPPR\\SPPR.csproj",
       "packagesPath": "C:\\Users\\Karol\\.nuget\\packages\\",
-      "outputPath": "D:\\studia\\semestr IV\\SI\\zaj2\\zaj2_CLI\\obj\\",
+      "outputPath": "D:\\studia\\semestr IV\\SI\\zaj2\\SPPR\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

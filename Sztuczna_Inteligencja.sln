@@ -1,6 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zaj2_CLI", "zaj2_CLI\zaj2_CLI.csproj", "{80AD9577-B0ED-438F-A391-DCECFF970E3D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SPPR", "SPPR\SPPR.csproj", "{80AD9577-B0ED-438F-A391-DCECFF970E3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PzO", "PzO\PzO.csproj", "{956ED3F2-89EB-47CA-82E1-09AABA886091}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,5 +14,9 @@ Global
 		{80AD9577-B0ED-438F-A391-DCECFF970E3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{80AD9577-B0ED-438F-A391-DCECFF970E3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{80AD9577-B0ED-438F-A391-DCECFF970E3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{956ED3F2-89EB-47CA-82E1-09AABA886091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{956ED3F2-89EB-47CA-82E1-09AABA886091}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{956ED3F2-89EB-47CA-82E1-09AABA886091}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{956ED3F2-89EB-47CA-82E1-09AABA886091}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
