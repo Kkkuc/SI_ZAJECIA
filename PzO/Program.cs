@@ -8,19 +8,32 @@ internal static class Program
     {
         var model = new CpModel();
 
-        // miejsca jako zmienne
+        var seats = InitModel(model);
+
+        AddHostsConstraint(model, seats);
+        AddDominikaPrzemek(model, seats);
+        AddDominikaIza(model, seats);
+        AddNataliaKamil(model, seats);
+
+        Solve(model, seats);
+    }
+    
+    private static IntVar[] InitModel(CpModel model)
+    {
         var seats = new IntVar[8];
+
         for (var i = 0; i < 8; i++)
         {
             seats[i] = model.NewIntVar(0, 7, ((Seat)i).ToString());
         }
 
-        // każdy siedzi raz
         model.AddAllDifferent(seats);
 
-        // ---------------------------
-        // 1. Gospodarze na końcach
-        // ---------------------------
+        return seats;
+    }
+
+    private static void AddHostsConstraint(CpModel model, IntVar[] seats)
+    {
         var table = model.AddAllowedAssignments([
             seats[(int)Seat.HeadLeft],
             seats[(int)Seat.HeadRight]
@@ -37,53 +50,47 @@ internal static class Program
             (int)Person.Krzysztof,
             (int)Person.Aniela
         });
-        
+    }
+
+    private static void AddDominikaPrzemek(CpModel model, IntVar[] seats)
+    {
         int[][] adjacentPairs =
         [
-            // góra
             [(int)Seat.L1, (int)Seat.L2],
             [(int)Seat.L2, (int)Seat.L3],
-
-            // dół
             [(int)Seat.R1, (int)Seat.R2],
             [(int)Seat.R2, (int)Seat.R3],
-
-            // lewy koniec
             [(int)Seat.HeadLeft, (int)Seat.L1],
             [(int)Seat.HeadLeft, (int)Seat.R1],
-
-            // prawy koniec
             [(int)Seat.HeadRight, (int)Seat.L3],
             [(int)Seat.HeadRight, (int)Seat.R3]
         ];
 
-        var adjConditions = new List<ILiteral>();
+        var conditions = new List<ILiteral>();
 
         for (var i = 0; i < adjacentPairs.Length; i++)
         {
             var a = adjacentPairs[i][0];
             var b = adjacentPairs[i][1];
 
-            var d_p = model.NewBoolVar($"D_P_{i}");
-            var p_d = model.NewBoolVar($"P_D_{i}");
+            var dP = model.NewBoolVar($"D_P_{i}");
+            var pD = model.NewBoolVar($"P_D_{i}");
 
-            // Dominika - Przemek
-            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(d_p);
-            model.Add(seats[b] == (int)Person.Przemek).OnlyEnforceIf(d_p);
+            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(dP);
+            model.Add(seats[b] == (int)Person.Przemek).OnlyEnforceIf(dP);
 
-            // Przemek - Dominika
-            model.Add(seats[a] == (int)Person.Przemek).OnlyEnforceIf(p_d);
-            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(p_d);
+            model.Add(seats[a] == (int)Person.Przemek).OnlyEnforceIf(pD);
+            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(pD);
 
-            adjConditions.Add(d_p);
-            adjConditions.Add(p_d);
+            conditions.Add(dP);
+            conditions.Add(pD);
         }
 
-        model.AddBoolOr(adjConditions);
+        model.AddBoolOr(conditions);
+    }
 
-        // ---------------------------
-        // 3. Dominika naprzeciwko Izy
-        // ---------------------------
+    private static void AddDominikaIza(CpModel model, IntVar[] seats)
+    {
         int[][] oppositePairs =
         [
             [(int)Seat.L1, (int)Seat.R1],
@@ -91,78 +98,71 @@ internal static class Program
             [(int)Seat.L3, (int)Seat.R3]
         ];
 
-        var oppConditions = new List<ILiteral>();
+        var conditions = new List<ILiteral>();
 
         for (var i = 0; i < oppositePairs.Length; i++)
         {
             var a = oppositePairs[i][0];
             var b = oppositePairs[i][1];
 
-            var d_i = model.NewBoolVar($"D_I_{i}");
-            var i_d = model.NewBoolVar($"I_D_{i}");
+            var dI = model.NewBoolVar($"D_I_{i}");
+            var iD = model.NewBoolVar($"I_D_{i}");
 
-            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(d_i);
-            model.Add(seats[b] == (int)Person.Iza).OnlyEnforceIf(d_i);
+            model.Add(seats[a] == (int)Person.Dominika).OnlyEnforceIf(dI);
+            model.Add(seats[b] == (int)Person.Iza).OnlyEnforceIf(dI);
 
-            model.Add(seats[a] == (int)Person.Iza).OnlyEnforceIf(i_d);
-            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(i_d);
+            model.Add(seats[a] == (int)Person.Iza).OnlyEnforceIf(iD);
+            model.Add(seats[b] == (int)Person.Dominika).OnlyEnforceIf(iD);
 
-            oppConditions.Add(d_i);
-            oppConditions.Add(i_d);
+            conditions.Add(dI);
+            conditions.Add(iD);
         }
 
-        model.AddBoolOr(oppConditions);
+        model.AddBoolOr(conditions);
+    }
 
-        // ---------------------------
-        // 4. Natalia i Kamil po przekątnej
-        // ---------------------------
+    private static void AddNataliaKamil(CpModel model, IntVar[] seats)
+    {
         int[][] diagonalPairs =
         [
             [(int)Seat.L1, (int)Seat.R3],
             [(int)Seat.L3, (int)Seat.R1]
         ];
 
-        var diagConditions = new List<ILiteral>();
+        var conditions = new List<ILiteral>();
 
         for (var i = 0; i < diagonalPairs.Length; i++)
         {
             var a = diagonalPairs[i][0];
             var b = diagonalPairs[i][1];
 
-            var n_k = model.NewBoolVar($"N_K_{i}");
-            var k_n = model.NewBoolVar($"K_N_{i}");
+            var nK = model.NewBoolVar($"N_K_{i}");
+            var kN = model.NewBoolVar($"K_N_{i}");
 
-            model.Add(seats[a] == (int)Person.Natalia).OnlyEnforceIf(n_k);
-            model.Add(seats[b] == (int)Person.Kamil).OnlyEnforceIf(n_k);
+            model.Add(seats[a] == (int)Person.Natalia).OnlyEnforceIf(nK);
+            model.Add(seats[b] == (int)Person.Kamil).OnlyEnforceIf(nK);
 
-            model.Add(seats[a] == (int)Person.Kamil).OnlyEnforceIf(k_n);
-            model.Add(seats[b] == (int)Person.Natalia).OnlyEnforceIf(k_n);
+            model.Add(seats[a] == (int)Person.Kamil).OnlyEnforceIf(kN);
+            model.Add(seats[b] == (int)Person.Natalia).OnlyEnforceIf(kN);
 
-            diagConditions.Add(n_k);
-            diagConditions.Add(k_n);
+            conditions.Add(nK);
+            conditions.Add(kN);
         }
 
-        model.AddBoolOr(diagConditions);
+        model.AddBoolOr(conditions);
+    }
 
-        // ---------------------------
-        // Solve
-        // ---------------------------
+    private static void Solve(CpModel model, IntVar[] seats)
+    {
         var solver = new CpSolver();
-        var status = solver.Solve(model);
 
-        if (status is CpSolverStatus.Feasible or CpSolverStatus.Optimal)
-        {
-            Console.WriteLine("Rozsadzenie:\n");
+        // KLUCZOWE
+        solver.StringParameters = "enumerate_all_solutions:true";
 
-            for (var i = 0; i < 8; i++)
-            {
-                var person = (Person)solver.Value(seats[i]);
-                Console.WriteLine($"{(Seat)i}: {person}");
-            }
-        }
-        else
-        {
-            Console.WriteLine("Brak rozwiązania");
-        }
+        var printer = new SolutionPrinter(seats);
+
+        solver.Solve(model, printer);
+
+        Console.WriteLine($"\nLiczba rozwiązań: {printer.SolutionCount}");
     }
 }
